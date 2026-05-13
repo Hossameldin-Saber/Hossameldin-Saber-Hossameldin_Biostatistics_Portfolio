@@ -1,0 +1,1973 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hossameldin Saber — Data Analyst & Biostatistician</title>
+  <meta name="description" content="Personal portfolio of Hossameldin Saber, Data Analyst and Biostatistician specializing in clinical epidemiology, biostatistics using R and SQL, and data visualization." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.2/dist/chart.umd.min.js"></script>
+
+  <!-- Swiper.js -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <style>
+    /* ===================== CSS VARIABLES ===================== */
+    :root {
+      --bg: #ffffff;
+      --bg-muted: #f1f5f9;
+      --bg-card: #ffffff;
+      --fg: #1e293b;
+      --fg-muted: #64748b;
+      --primary: #2563eb;
+      --primary-light: #dbeafe;
+      --primary-dark: #1d4ed8;
+      --emerald: #10b981;
+      --emerald-light: #d1fae5;
+      --emerald-dark: #059669;
+      --border: #e2e8f0;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.10), 0 4px 12px rgba(0,0,0,0.05);
+      --radius: 12px;
+      --radius-sm: 8px;
+      --radius-full: 9999px;
+      --transition: all 0.25s ease;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --bg-muted: #1e293b;
+      --bg-card: #1e293b;
+      --fg: #f1f5f9;
+      --fg-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-light: #1e3a5f;
+      --primary-dark: #60a5fa;
+      --emerald: #10b981;
+      --emerald-light: #064e3b;
+      --emerald-dark: #34d399;
+      --border: #334155;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.30);
+      --shadow-md: 0 4px 12px rgba(0,0,0,0.35);
+      --shadow-lg: 0 10px 30px rgba(0,0,0,0.45);
+    }
+
+    /* ===================== RESET & BASE ===================== */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--fg);
+      line-height: 1.6;
+      transition: background 0.3s ease, color 0.3s ease;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; }
+    button { cursor: pointer; font-family: inherit; }
+
+    /* ===================== UTILITY ===================== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .section { padding: 96px 0; }
+    .section-alt { background: var(--bg-muted); }
+
+    .section-heading { margin-bottom: 48px; }
+    .section-heading h2 {
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 700;
+      color: var(--fg);
+      margin-bottom: 10px;
+    }
+    .section-heading-bar {
+      width: 56px; height: 4px;
+      background: var(--emerald);
+      border-radius: var(--radius-full);
+    }
+
+    .pill {
+      display: inline-block;
+      padding: 2px 10px;
+      border-radius: 6px;
+      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-weight: 500;
+      background: var(--primary-light);
+      color: var(--primary);
+      border: 1px solid rgba(37,99,235,0.2);
+      transition: var(--transition);
+    }
+    [data-theme="dark"] .pill { color: var(--primary-dark); border-color: rgba(59,130,246,0.3); }
+
+    .pill-emerald {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      border-color: rgba(16,185,129,0.2);
+    }
+    [data-theme="dark"] .pill-emerald { color: #34d399; border-color: rgba(16,185,129,0.3); }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow-sm);
+      transition: var(--transition);
+    }
+    .card:hover {
+      border-color: rgba(37,99,235,0.3);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ===================== NAVBAR ===================== */
+    .navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 18px 0;
+      transition: var(--transition);
+    }
+    .navbar.scrolled {
+      background: rgba(255,255,255,0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 12px 0;
+    }
+    [data-theme="dark"] .navbar.scrolled {
+      background: rgba(15,23,42,0.85);
+    }
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .navbar-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+    .navbar-logo-icon {
+      width: 40px; height: 40px;
+      background: var(--primary);
+      color: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+    .navbar-logo:hover .navbar-logo-icon { transform: scale(1.05); }
+    .navbar-logo-name {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--fg);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-full);
+      padding: 5px 8px;
+    }
+    .nav-links a {
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--fg-muted);
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+    .nav-links a:hover {
+      color: var(--fg);
+      background: var(--bg-card);
+    }
+    .navbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .btn-theme {
+      width: 38px; height: 38px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+    .btn-theme:hover { color: var(--primary); border-color: var(--primary); }
+    .btn-outline {
+      padding: 8px 18px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg);
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+    .btn-primary {
+      padding: 10px 24px;
+      border-radius: var(--radius-full);
+      border: none;
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+    /* Mobile menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      width: 38px; height: 38px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      align-items: center;
+      justify-content: center;
+    }
+    .hamburger span {
+      display: block;
+      width: 18px; height: 2px;
+      background: var(--fg);
+      border-radius: 2px;
+      transition: var(--transition);
+    }
+    .mobile-nav {
+      display: none;
+      background: var(--bg-card);
+      border-top: 1px solid var(--border);
+      padding: 12px 0;
+    }
+    .mobile-nav.open { display: block; }
+    .mobile-nav a {
+      display: block;
+      padding: 10px 24px;
+      color: var(--fg-muted);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .mobile-nav a:hover { color: var(--primary); background: var(--bg-muted); }
+    .mobile-nav-cv {
+      margin: 8px 24px 0;
+      display: block;
+      text-align: center;
+      padding: 10px;
+      border-radius: var(--radius-sm);
+      background: var(--primary);
+      color: #fff !important;
+      font-weight: 600;
+    }
+
+    /* ===================== HERO ===================== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 100px 0 60px;
+      background: linear-gradient(135deg, rgba(37,99,235,0.04) 0%, transparent 50%, rgba(16,185,129,0.03) 100%);
+    }
+    [data-theme="dark"] .hero {
+      background: linear-gradient(135deg, rgba(37,99,235,0.10) 0%, transparent 50%, rgba(16,185,129,0.06) 100%);
+    }
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      gap: 60px;
+      width: 100%;
+    }
+    .hero-content { flex: 1; }
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: var(--radius-full);
+      background: var(--emerald-light);
+      border: 1px solid rgba(16,185,129,0.25);
+      color: var(--emerald-dark);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+    .hero-badge-dot {
+      position: relative;
+      width: 8px; height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--emerald);
+    }
+    .hero-badge-dot::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius-full);
+      background: var(--emerald);
+      animation: ping 1.5s ease-out infinite;
+    }
+    @keyframes ping {
+      0% { transform: scale(1); opacity: 0.75; }
+      100% { transform: scale(2.2); opacity: 0; }
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--fg);
+      margin-bottom: 10px;
+    }
+    .hero-role {
+      font-size: clamp(1.25rem, 3vw, 1.75rem);
+      font-weight: 600;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+    .hero-tagline {
+      font-size: 1.1rem;
+      color: var(--fg-muted);
+      min-height: 1.8em;
+      margin-bottom: 32px;
+      font-weight: 300;
+    }
+    .hero-tagline .cursor {
+      display: inline-block;
+      width: 2px; height: 1em;
+      background: var(--primary);
+      margin-left: 2px;
+      vertical-align: middle;
+      animation: blink 1s step-end infinite;
+    }
+    @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+    .hero-cta {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 32px;
+    }
+    .hero-socials {
+      display: flex;
+      gap: 16px;
+      align-items: center;
+    }
+    .hero-socials a {
+      color: var(--fg-muted);
+      font-size: 1.3rem;
+      transition: var(--transition);
+    }
+    .hero-socials a:hover { color: var(--primary); transform: translateY(-2px); }
+    .hero-avatar-wrap { flex-shrink: 0; }
+    .hero-avatar-ring {
+      width: 240px; height: 240px;
+      border-radius: var(--radius-full);
+      border: 4px solid rgba(37,99,235,0.2);
+      padding: 6px;
+      position: relative;
+      box-shadow: var(--shadow-lg);
+    }
+    .hero-avatar {
+      width: 100%; height: 100%;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, #3b82f6, #2563eb, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4rem;
+      font-weight: 700;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero-avatar img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; }
+    .hero-avatar-tag {
+      position: absolute;
+      bottom: -6px; right: -6px;
+      background: var(--emerald);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* ===================== STATS BAR ===================== */
+    .stats-bar {
+      padding: 52px 0;
+      background: var(--bg-muted);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+    }
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+    .stat-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .stat-value {
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--fg);
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+    }
+    .stat-label { font-size: 0.85rem; color: var(--fg-muted); font-weight: 500; }
+
+    /* ===================== ABOUT ===================== */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .about-text p {
+      color: var(--fg-muted);
+      margin-bottom: 16px;
+      line-height: 1.75;
+    }
+    .about-callout {
+      margin-top: 28px;
+      padding: 20px 24px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(16,185,129,0.3);
+      background: rgba(16,185,129,0.06);
+      color: var(--emerald-dark);
+      font-size: 1.05rem;
+      font-weight: 600;
+      font-style: italic;
+    }
+    [data-theme="dark"] .about-callout { background: rgba(16,185,129,0.08); color: #34d399; }
+    .about-badges {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .about-badge {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 20px 14px;
+      text-align: center;
+    }
+    .about-badge-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--primary);
+    }
+    .about-badge span {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .about-edu {
+      grid-column: 1 / -1;
+      padding: 18px;
+    }
+    .about-edu-label {
+      font-size: 0.75rem;
+      color: var(--fg-muted);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+    .about-edu-item { margin-bottom: 10px; }
+    .about-edu-item:last-child { margin-bottom: 0; }
+    .about-edu-item + .about-edu-item { border-top: 1px solid var(--border); padding-top: 10px; }
+    .about-edu-degree { font-size: 0.875rem; font-weight: 600; color: var(--fg); }
+    .about-edu-school { font-size: 0.78rem; color: var(--fg-muted); margin-top: 2px; }
+
+    /* ===================== SKILLS ===================== */
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: start;
+    }
+    .skills-chart-wrap {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+    }
+    .skills-chart-title {
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--fg-muted);
+      margin-bottom: 16px;
+    }
+    .skills-chart-wrap canvas { max-height: 340px; }
+    .skill-categories { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .skill-cat {
+      padding: 16px;
+    }
+    .skill-cat-title {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-muted);
+      margin-bottom: 10px;
+    }
+    .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+
+    /* ===================== PROJECTS ===================== */
+    .projects-swiper { padding-bottom: 40px !important; }
+    .project-card {
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: var(--transition);
+    }
+    .project-card:hover {
+      border-color: rgba(37,99,235,0.3);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+    .project-name {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--fg);
+      line-height: 1.4;
+    }
+    .project-desc {
+      font-size: 0.875rem;
+      color: var(--fg-muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+    .project-tools { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--primary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+    .project-link:hover { color: var(--primary-dark); gap: 8px; }
+    .swiper-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-top: 20px;
+    }
+    .swiper-arrows { display: flex; gap: 8px; }
+    .swiper-btn {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+    }
+    .swiper-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .swiper-pagination-custom { display: flex; gap: 6px; align-items: center; }
+    .swiper-dot {
+      width: 8px; height: 8px;
+      border-radius: var(--radius-full);
+      background: var(--border);
+      border: none;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .swiper-dot.active { width: 24px; background: var(--primary); }
+
+    /* ===================== EXPERIENCE ===================== */
+    .timeline { position: relative; padding-left: 48px; }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 14px;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, var(--primary) 0%, rgba(37,99,235,0.15) 100%);
+    }
+    .timeline-item {
+      position: relative;
+      margin-bottom: 28px;
+    }
+    .timeline-dot {
+      position: absolute;
+      left: -40px;
+      top: 14px;
+      width: 16px; height: 16px;
+      border-radius: var(--radius-full);
+      border: 2px solid var(--border);
+      background: var(--bg);
+      transition: var(--transition);
+    }
+    .timeline-dot.current {
+      background: var(--primary);
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37,99,235,0.15);
+    }
+    .timeline-card {
+      padding: 20px 22px;
+    }
+    .timeline-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .timeline-role { font-weight: 700; font-size: 0.975rem; color: var(--fg); }
+    .timeline-org { font-size: 0.875rem; color: var(--primary); font-weight: 600; margin-bottom: 4px; }
+    .timeline-meta { display: flex; align-items: center; gap: 8px; }
+    .timeline-period { font-size: 0.78rem; color: var(--fg-muted); white-space: nowrap; }
+    .badge-current {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: var(--radius-full);
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+    .timeline-desc { font-size: 0.875rem; color: var(--fg-muted); line-height: 1.6; }
+    .additional-roles {
+      margin-top: 24px;
+      padding: 0 0 0 8px;
+    }
+    .additional-roles-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--fg-muted);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .additional-roles-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .role-chip {
+      padding: 5px 14px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      font-size: 0.82rem;
+      color: var(--fg-muted);
+    }
+
+    /* ===================== EDUCATION ===================== */
+    .edu-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .edu-card {
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+    }
+    .edu-card::before {
+      content: '';
+      position: absolute;
+      top: 0; right: 0;
+      width: 80px; height: 80px;
+      background: var(--primary-light);
+      border-radius: 0 var(--radius) 0 50%;
+      opacity: 0.5;
+    }
+    .edu-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+    }
+    .edu-degree {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--fg);
+      line-height: 1.4;
+      margin-bottom: 6px;
+    }
+    .edu-school {
+      font-size: 0.875rem;
+      color: var(--primary);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+    .edu-meta { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .edu-period { font-size: 0.78rem; color: var(--fg-muted); }
+    .badge-excellence {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: #fef3c7;
+      color: #b45309;
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid #fde68a;
+    }
+    [data-theme="dark"] .badge-excellence { background: rgba(180,83,9,0.15); color: #fbbf24; border-color: rgba(251,191,36,0.25); }
+    .badge-progress {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 10px;
+      border-radius: var(--radius-full);
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      border: 1px solid rgba(16,185,129,0.25);
+    }
+
+    /* ===================== CERTIFICATIONS ===================== */
+    .cert-filters { display: flex; gap: 8px; margin-bottom: 28px; flex-wrap: wrap; }
+    .cert-filter-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--fg-muted);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .cert-filter-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .cert-filter-btn:hover:not(.active) { border-color: var(--primary); color: var(--primary); }
+    .cert-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .cert-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 18px;
+    }
+    .cert-icon {
+      width: 38px; height: 38px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      color: var(--primary);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .cert-name { font-size: 0.875rem; font-weight: 600; color: var(--fg); line-height: 1.4; }
+    .cert-issuer { font-size: 0.75rem; color: var(--fg-muted); margin-top: 3px; }
+    .cert-group { display: none; }
+    .cert-group.active { display: contents; }
+
+    /* ===================== CONTACT ===================== */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 56px;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 18px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--fg);
+    }
+    .form-input, .form-textarea {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--fg);
+      font-size: 0.9rem;
+      font-family: var(--font-sans);
+      transition: var(--transition);
+      outline: none;
+    }
+    .form-input:focus, .form-textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.1);
+    }
+    .form-textarea { resize: vertical; min-height: 140px; }
+    .form-error { font-size: 0.78rem; color: #ef4444; display: none; }
+    .form-error.show { display: block; }
+    .form-status {
+      display: none;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 0.875rem;
+    }
+    .form-status.show { display: flex; }
+    .form-status.success {
+      background: rgba(16,185,129,0.08);
+      border: 1px solid rgba(16,185,129,0.25);
+      color: var(--emerald-dark);
+    }
+    .form-status.error {
+      background: rgba(239,68,68,0.08);
+      border: 1px solid rgba(239,68,68,0.25);
+      color: #dc2626;
+    }
+    [data-theme="dark"] .form-status.success { color: #34d399; }
+    [data-theme="dark"] .form-status.error { color: #f87171; }
+    .btn-submit {
+      padding: 12px;
+      width: 100%;
+      border-radius: var(--radius-full);
+      background: var(--primary);
+      color: #fff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      border: none;
+      transition: var(--transition);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .btn-submit:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+    .btn-submit:disabled { opacity: 0.65; pointer-events: none; }
+    .contact-info { display: flex; flex-direction: column; gap: 14px; }
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      transition: var(--transition);
+    }
+    .contact-link:hover {
+      border-color: rgba(37,99,235,0.4);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .contact-link-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: var(--primary-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      color: var(--primary);
+      flex-shrink: 0;
+      transition: var(--transition);
+    }
+    .contact-link:hover .contact-link-icon { background: var(--primary); color: #fff; }
+    .contact-link-label { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--fg-muted); }
+    .contact-link-value { font-size: 0.875rem; font-weight: 600; color: var(--fg); margin-top: 2px; word-break: break-all; }
+    .contact-location {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--fg-muted);
+      font-size: 0.875rem;
+      padding: 0 4px;
+      margin-top: 4px;
+    }
+
+    /* ===================== FOOTER ===================== */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-card);
+      padding: 28px 0;
+    }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-text { font-size: 0.875rem; color: var(--fg-muted); }
+    .back-to-top {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-full);
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--fg-muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+      transition: var(--transition);
+      cursor: pointer;
+    }
+    .back-to-top:hover { border-color: var(--primary); color: var(--primary); }
+
+    /* ===================== RESPONSIVE ===================== */
+    @media (max-width: 1024px) {
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .skills-grid { grid-template-columns: 1fr; gap: 32px; }
+      .skill-categories { grid-template-columns: 1fr 1fr; }
+      .cert-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 768px) {
+      .hero-inner { flex-direction: column-reverse; gap: 40px; text-align: center; }
+      .hero-cta { justify-content: center; }
+      .hero-socials { justify-content: center; }
+      .hero-avatar-ring { width: 180px; height: 180px; }
+      .hero-avatar { font-size: 3rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .about-grid { grid-template-columns: 1fr; gap: 40px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+      .form-row { grid-template-columns: 1fr; }
+      .edu-grid { grid-template-columns: 1fr; }
+      .cert-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 480px) {
+      .stats-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+      .skill-categories { grid-template-columns: 1fr; }
+      .about-badges { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ===================== NAVBAR ===================== -->
+<nav class="navbar" id="navbar" role="navigation" aria-label="Main navigation">
+  <div class="container">
+    <div class="navbar-inner">
+      <a href="#" class="navbar-logo" aria-label="Home">
+        <div class="navbar-logo-icon">HS</div>
+        <span class="navbar-logo-name">Hossameldin Saber</span>
+      </a>
+
+      <div class="nav-links" role="menubar">
+        <a href="#" role="menuitem">Home</a>
+        <a href="#about" role="menuitem">About</a>
+        <a href="#skills" role="menuitem">Skills</a>
+        <a href="#projects" role="menuitem">Projects</a>
+        <a href="#experience" role="menuitem">Experience</a>
+        <a href="#education" role="menuitem">Education</a>
+        <a href="#certifications" role="menuitem">Certifications</a>
+        <a href="#contact" role="menuitem">Contact</a>
+      </div>
+
+      <div class="navbar-actions">
+        <button class="btn-theme" id="themeToggle" aria-label="Toggle dark mode">
+          <i class="fa-solid fa-moon" id="themeIcon"></i>
+        </button>
+        <a href="/cv.pdf" class="btn-outline" download aria-label="Download CV">Download CV</a>
+        <button class="hamburger" id="hamburger" aria-label="Open menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#" onclick="closeMobile()">Home</a>
+    <a href="#about" onclick="closeMobile()">About</a>
+    <a href="#skills" onclick="closeMobile()">Skills</a>
+    <a href="#projects" onclick="closeMobile()">Projects</a>
+    <a href="#experience" onclick="closeMobile()">Experience</a>
+    <a href="#education" onclick="closeMobile()">Education</a>
+    <a href="#certifications" onclick="closeMobile()">Certifications</a>
+    <a href="#contact" onclick="closeMobile()">Contact</a>
+    <a href="/cv.pdf" class="mobile-nav-cv" download>Download CV</a>
+  </div>
+</nav>
+
+<!-- ===================== HERO ===================== -->
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-inner">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          Available for Freelance
+        </div>
+
+        <h1>Hossameldin Saber</h1>
+        <p class="hero-role">Data Analyst &amp; Biostatistician</p>
+        <p class="hero-tagline">
+          <span id="typingText"></span><span class="cursor" id="cursor"></span>
+        </p>
+
+        <div class="hero-cta">
+          <a href="#projects" class="btn-primary" aria-label="View my work">View My Work</a>
+          <a href="/cv.pdf" class="btn-outline" download aria-label="Download CV">Download CV</a>
+        </div>
+
+        <div class="hero-socials">
+          <a href="https://linkedin.com/in/hossameldin-saber" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+            <i class="fa-brands fa-linkedin"></i>
+          </a>
+          <a href="https://github.com/Hossameldin-Saber" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+            <i class="fa-brands fa-github"></i>
+          </a>
+          <a href="mailto:hosameldean97@gmail.com" aria-label="Email">
+            <i class="fa-solid fa-envelope"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-avatar-wrap">
+        <div class="hero-avatar-ring">
+          <!-- Replace with: <img src="photo.jpg" alt="Hossameldin Saber" /> -->
+          <div class="hero-avatar">HS</div>
+          <span class="hero-avatar-tag">Biostatistician</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== STATS BAR ===================== -->
+<section class="stats-bar" aria-label="Key statistics">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item reveal">
+        <div class="stat-icon"><i class="fa-solid fa-briefcase"></i></div>
+        <div class="stat-value" data-target="6" data-suffix="+">0+</div>
+        <p class="stat-label">Projects Completed</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon"><i class="fa-solid fa-clock"></i></div>
+        <div class="stat-value" data-target="5" data-suffix="+">0+</div>
+        <p class="stat-label">Years in Healthcare &amp; Data</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon"><i class="fa-solid fa-file-lines"></i></div>
+        <div class="stat-value" data-target="10" data-suffix="+">0+</div>
+        <p class="stat-label">Scientific Articles</p>
+      </div>
+      <div class="stat-item reveal">
+        <div class="stat-icon"><i class="fa-solid fa-award"></i></div>
+        <div class="stat-value" data-target="3" data-suffix="+">0+</div>
+        <p class="stat-label">Specializations</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== ABOUT ===================== -->
+<section class="section" id="about">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>About Me</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I am Hossameldin Saber, a Biostatistician and Teaching Assistant in Clinical Pharmacy dedicated to bridging the gap between healthcare practice and data-driven evidence. With a Master of Science in Clinical Epidemiology and Clinical Trials Management (candidate) and a Bachelor's in Pharmacy, I bring a unique dual perspective to every project. My career has spanned frontline clinical roles, including serving as an Epidemiology and Surveillance Officer at Minia Chest Hospital.</p>
+        <p>As a Clinical Pharmacist in the Cardiology ICU, which has given me deep insight into how health data is collected and utilized in the real world, I understand the medical nuances behind the variables, allowing for more accurate data cleaning and hypothesis testing.</p>
+        <p>I'm an active Scientific Writer for the Oxford University Personalised Medicine Society. I have spent years translating complex medical data into impactful narratives.</p>
+        <p>As a freelancer, I specialize in biostatistics using R and SQL, clinical data management via REDCap, and developing interactive dashboards in Power BI and Tableau. I don't just process numbers; I interpret them through a clinical lens to ensure that every insight is scientifically sound and practically applicable.</p>
+        <div class="about-callout">"Let's turn your clinical data into actionable evidence."</div>
+      </div>
+
+      <div class="about-badges reveal">
+        <div class="about-badge card">
+          <div class="about-badge-icon"><i class="fa-solid fa-flask"></i></div>
+          <span>Biostatistician</span>
+        </div>
+        <div class="about-badge card">
+          <div class="about-badge-icon"><i class="fa-solid fa-stethoscope"></i></div>
+          <span>Clinical Pharmacist</span>
+        </div>
+        <div class="about-badge card">
+          <div class="about-badge-icon"><i class="fa-solid fa-chart-bar"></i></div>
+          <span>Data Analyst</span>
+        </div>
+        <div class="about-badge card">
+          <div class="about-badge-icon"><i class="fa-solid fa-pen-nib"></i></div>
+          <span>Scientific Writer</span>
+        </div>
+        <div class="about-edu card about-edu">
+          <p class="about-edu-label">Education</p>
+          <div class="about-edu-item">
+            <p class="about-edu-degree">MSc Clinical Epidemiology</p>
+            <p class="about-edu-school">Suez Canal University &middot; 2024&ndash;2027</p>
+          </div>
+          <div class="about-edu-item">
+            <p class="about-edu-degree">B.Pharm</p>
+            <p class="about-edu-school">Deraya University &middot; 2015&ndash;2020</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section class="section section-alt" id="skills">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Technical Skills &amp; Expertise</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="skills-grid">
+      <div class="skills-chart-wrap reveal">
+        <p class="skills-chart-title">Proficiency Radar</p>
+        <canvas id="radarChart" aria-label="Skills radar chart"></canvas>
+      </div>
+
+      <div class="skill-categories reveal">
+        <div class="skill-cat card">
+          <p class="skill-cat-title">Programming &amp; Databases</p>
+          <div class="skill-pills">
+            <span class="pill">R</span>
+            <span class="pill">SQL</span>
+            <span class="pill">Python</span>
+          </div>
+        </div>
+        <div class="skill-cat card">
+          <p class="skill-cat-title">BI &amp; Visualization</p>
+          <div class="skill-pills">
+            <span class="pill">Power BI</span>
+            <span class="pill">Tableau</span>
+            <span class="pill">Excel Power Query</span>
+          </div>
+        </div>
+        <div class="skill-cat card">
+          <p class="skill-cat-title">Clinical Research</p>
+          <div class="skill-pills">
+            <span class="pill">REDCap</span>
+            <span class="pill">Clinical Trial Mgmt</span>
+            <span class="pill">GCP</span>
+          </div>
+        </div>
+        <div class="skill-cat card">
+          <p class="skill-cat-title">Specialized Analysis</p>
+          <div class="skill-pills">
+            <span class="pill">Biostatistics</span>
+            <span class="pill">Clinical Epidemiology</span>
+            <span class="pill">Public Health Surveillance</span>
+          </div>
+        </div>
+        <div class="skill-cat card">
+          <p class="skill-cat-title">Health &amp; Pharmacy</p>
+          <div class="skill-pills">
+            <span class="pill">Clinical Pharmacy</span>
+            <span class="pill">Drug Information</span>
+            <span class="pill">Pharmacology Research</span>
+          </div>
+        </div>
+        <div class="skill-cat card">
+          <p class="skill-cat-title">Professional</p>
+          <div class="skill-pills">
+            <span class="pill">Scientific Writing</span>
+            <span class="pill">Operations Mgmt</span>
+            <span class="pill">University Teaching</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== PROJECTS ===================== -->
+<section class="section" id="projects">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Featured Projects</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="reveal">
+      <div class="swiper projects-swiper" id="projectsSwiper">
+        <div class="swiper-wrapper">
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Vancomycin Trough Analysis: Pharmacist vs. Physician Dosing</h3>
+              <p class="project-desc">A biostatistical analysis of 80 ICU patients comparing dosing strategies.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">R</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/vancomycin-trough-analysis" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Ebola Virus Outbreak Assessment</h3>
+              <p class="project-desc">Epidemiological study with case fatality ratios and epi-curves.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">R</span>
+                <span class="pill pill-emerald">Epidemiological Modeling</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/R---Ebola-Virus-Disease-Outbreak" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Mental Health Analysis of International Students</h3>
+              <p class="project-desc">SQL study of mental health trends and demographic correlations.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">SQL</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/SQL-International-Students" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Palmer Penguins Data Visualization</h3>
+              <p class="project-desc">EDA of morphological traits and species distributions.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">R</span>
+                <span class="pill pill-emerald">dplyr</span>
+                <span class="pill pill-emerald">ggplot2</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/R-Penguin-Kaggle-Dataset" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Fitbit Consumer Health Data Analysis</h3>
+              <p class="project-desc">Analysis of activity, heart rate, and sleep patterns.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">R</span>
+                <span class="pill pill-emerald">Tidyverse</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/R-Kaggle-Fitbit-Dataset" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+          <div class="swiper-slide">
+            <article class="project-card">
+              <h3 class="project-name">Large-Scale Database Exploration</h3>
+              <p class="project-desc">Complex SQL queries on ~148k records.</p>
+              <div class="project-tools">
+                <span class="pill pill-emerald">SQL</span>
+              </div>
+              <a href="https://github.com/Hossameldin-Saber/SQL-Project" class="project-link" target="_blank" rel="noopener noreferrer">
+                <i class="fa-brands fa-github"></i> View on GitHub
+              </a>
+            </article>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="swiper-controls">
+        <div class="swiper-arrows">
+          <button class="swiper-btn" id="prevBtn" aria-label="Previous project">
+            <i class="fa-solid fa-chevron-left"></i>
+          </button>
+          <button class="swiper-btn" id="nextBtn" aria-label="Next project">
+            <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="swiper-pagination-custom" id="swiperDots" aria-label="Project navigation"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section class="section section-alt" id="experience">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Professional Experience</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="timeline">
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Teaching Assistant, Clinical Pharmacy Dept</p>
+              <p class="timeline-org">Deraya University</p>
+            </div>
+            <div class="timeline-meta">
+              <span class="badge-current">Current</span>
+              <span class="timeline-period">Nov 2025 &ndash; Present</span>
+            </div>
+          </div>
+          <p class="timeline-desc">Instruct undergraduate students on clinical pharmacy and pharmacotherapeutics.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Head of Drug Information Center</p>
+              <p class="timeline-org">Minia Chest Hospital</p>
+            </div>
+            <div class="timeline-meta">
+              <span class="badge-current">Current</span>
+              <span class="timeline-period">Aug 2025 &ndash; Present</span>
+            </div>
+          </div>
+          <p class="timeline-desc">Oversee pharmacological data dissemination for patient safety.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Clinical Pharmacist</p>
+              <p class="timeline-org">Minia Chest Hospital</p>
+            </div>
+            <div class="timeline-meta">
+              <span class="badge-current">Current</span>
+              <span class="timeline-period">Aug 2024 &ndash; Present</span>
+            </div>
+          </div>
+          <p class="timeline-desc">ICU patient care and pharmacotherapy rotations.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot current"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Scientific Writer</p>
+              <p class="timeline-org">Oxford University Personalised Medicine Society</p>
+            </div>
+            <div class="timeline-meta">
+              <span class="badge-current">Current</span>
+              <span class="timeline-period">Apr 2022 &ndash; Present</span>
+            </div>
+          </div>
+          <p class="timeline-desc">Translate clinical trials and biostatistical data into accessible articles.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Operations Manager</p>
+              <p class="timeline-org">Pharmaoverseas</p>
+            </div>
+            <span class="timeline-period">Mar 2024 &ndash; Aug 2024</span>
+          </div>
+          <p class="timeline-desc">Managed logistics and operational workflows.</p>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal">
+        <div class="timeline-dot"></div>
+        <div class="timeline-card card">
+          <div class="timeline-header">
+            <div>
+              <p class="timeline-role">Epidemiology and Surveillance Officer</p>
+              <p class="timeline-org">Minia Fever Hospital</p>
+            </div>
+            <span class="timeline-period">Dec 2022 &ndash; Feb 2024</span>
+          </div>
+          <p class="timeline-desc">Data collection and analysis for health surveillance.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="additional-roles reveal">
+      <p class="additional-roles-label"><i class="fa-solid fa-location-dot"></i> Additional Roles</p>
+      <div class="additional-roles-chips">
+        <span class="role-chip">Pharmacist at Care Pharmacies</span>
+        <span class="role-chip">Medical Representative at Beauty &amp; Beyond</span>
+        <span class="role-chip">Hospital Pharmacist at Aswan Military Hospital</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section class="section" id="education">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Education</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="edu-grid">
+      <div class="edu-card card reveal">
+        <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3 class="edu-degree">MSc in Clinical Epidemiology and Clinical Trials Management</h3>
+        <p class="edu-school">Suez Canal University</p>
+        <div class="edu-meta">
+          <span class="edu-period">Jun 2024 &ndash; Jun 2027 (Expected)</span>
+          <span class="badge-excellence"><i class="fa-solid fa-star"></i> Excellence</span>
+          <span class="badge-progress">In Progress</span>
+        </div>
+      </div>
+
+      <div class="edu-card card reveal">
+        <div class="edu-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+        <h3 class="edu-degree">Bachelor's in Pharmacy</h3>
+        <p class="edu-school">Deraya University</p>
+        <div class="edu-meta">
+          <span class="edu-period">Sep 2015 &ndash; Jul 2020</span>
+          <span class="badge-excellence"><i class="fa-solid fa-star"></i> Excellence</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CERTIFICATIONS ===================== -->
+<section class="section section-alt" id="certifications">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Certifications &amp; Training</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="cert-filters reveal" role="group" aria-label="Filter certifications">
+      <button class="cert-filter-btn active" onclick="filterCerts('professional')" aria-pressed="true">
+        <i class="fa-solid fa-award"></i> Professional
+      </button>
+      <button class="cert-filter-btn" onclick="filterCerts('technical')" aria-pressed="false">
+        <i class="fa-solid fa-flask"></i> Technical
+      </button>
+    </div>
+
+    <div class="cert-grid">
+      <!-- Professional -->
+      <div class="cert-group active" id="cert-professional">
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <p class="cert-name">Good Clinical Practice (GCP)</p>
+            <p class="cert-issuer">ICH GCP</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <p class="cert-name">Epidemics, Pandemics and Outbreaks</p>
+            <p class="cert-issuer">University of Pittsburgh</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <p class="cert-name">Management Skills for New Managers</p>
+            <p class="cert-issuer">Coursera</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-award"></i></div>
+          <div>
+            <p class="cert-name">TOEFL IBT</p>
+            <p class="cert-issuer">ETS</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Technical -->
+      <div class="cert-group" id="cert-technical">
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">Data Analysis Track</p>
+            <p class="cert-issuer">ITIDA</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">Data Analysis Track</p>
+            <p class="cert-issuer">NTI</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">SQL Specialization</p>
+            <p class="cert-issuer">DataCamp</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">Understanding Data Science</p>
+            <p class="cert-issuer">DataCamp</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">Understanding Clinical Research: Behind the Statistics</p>
+            <p class="cert-issuer">University of Cape Town</p>
+          </div>
+        </div>
+        <div class="cert-card card reveal">
+          <div class="cert-icon"><i class="fa-solid fa-flask"></i></div>
+          <div>
+            <p class="cert-name">Intro to Statistics &amp; Data Analysis in Public Health</p>
+            <p class="cert-issuer">Imperial College London</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-heading reveal">
+      <h2>Get In Touch</h2>
+      <div class="section-heading-bar"></div>
+    </div>
+
+    <div class="contact-grid">
+      <div class="reveal">
+        <!--
+          TODO: Replace 'your-form-id' with your actual Formspree form ID.
+          Sign up at https://formspree.io, create a form, and paste the ID below.
+        -->
+        <form class="contact-form" id="contactForm" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="name">Name</label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Your name" required autocomplete="name" />
+              <span class="form-error" id="nameError">Please enter your name.</span>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="email">Email</label>
+              <input class="form-input" type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email" />
+              <span class="form-error" id="emailError">Please enter a valid email address.</span>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="subject">Subject</label>
+            <input class="form-input" type="text" id="subject" name="subject" placeholder="Project inquiry..." required />
+            <span class="form-error" id="subjectError">Please enter a subject.</span>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="message">Message</label>
+            <textarea class="form-textarea" id="message" name="message" placeholder="Tell me about your project..." required></textarea>
+            <span class="form-error" id="messageError">Please enter a message (at least 10 characters).</span>
+          </div>
+
+          <div class="form-status" id="formStatus"></div>
+
+          <button type="submit" class="btn-submit" id="submitBtn">
+            <span id="submitLabel">Send Message</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="contact-info reveal">
+        <a href="mailto:hosameldean97@gmail.com" class="contact-link card">
+          <div class="contact-link-icon"><i class="fa-solid fa-envelope"></i></div>
+          <div>
+            <p class="contact-link-label">Email</p>
+            <p class="contact-link-value">hosameldean97@gmail.com</p>
+          </div>
+        </a>
+        <a href="https://linkedin.com/in/hossameldin-saber" class="contact-link card" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon"><i class="fa-brands fa-linkedin"></i></div>
+          <div>
+            <p class="contact-link-label">LinkedIn</p>
+            <p class="contact-link-value">linkedin.com/in/hossameldin-saber</p>
+          </div>
+        </a>
+        <a href="https://github.com/Hossameldin-Saber" class="contact-link card" target="_blank" rel="noopener noreferrer">
+          <div class="contact-link-icon"><i class="fa-brands fa-github"></i></div>
+          <div>
+            <p class="contact-link-label">GitHub</p>
+            <p class="contact-link-value">github.com/Hossameldin-Saber</p>
+          </div>
+        </a>
+        <p class="contact-location">
+          <i class="fa-solid fa-location-dot" style="color:var(--primary)"></i>
+          Based in Egypt, available worldwide.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer>
+  <div class="container">
+    <div class="footer-inner">
+      <p class="footer-text">&copy; 2026 Hossameldin Saber. Built with care and data.</p>
+      <button class="back-to-top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- ===================== JAVASCRIPT ===================== -->
+<script>
+  /* ---- THEME TOGGLE ---- */
+  const root = document.documentElement;
+  const themeIcon = document.getElementById('themeIcon');
+  const STORAGE_KEY = 'hs-portfolio-theme';
+
+  function applyTheme(theme) {
+    root.setAttribute('data-theme', theme);
+    localStorage.setItem(STORAGE_KEY, theme);
+    themeIcon.className = theme === 'dark' ? 'fa-solid fa-sun' : 'fa-solid fa-moon';
+    updateChartColors();
+  }
+
+  document.getElementById('themeToggle').addEventListener('click', () => {
+    const current = root.getAttribute('data-theme');
+    applyTheme(current === 'dark' ? 'light' : 'dark');
+  });
+
+  // Load saved theme or detect system preference
+  const saved = localStorage.getItem(STORAGE_KEY);
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(saved || (prefersDark ? 'dark' : 'light'));
+
+  /* ---- NAVBAR SCROLL ---- */
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('scrolled', window.scrollY > 30);
+  });
+
+  /* ---- MOBILE MENU ---- */
+  const hamburger = document.getElementById('hamburger');
+  const mobileNav = document.getElementById('mobileNav');
+  hamburger.addEventListener('click', () => {
+    const open = mobileNav.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', open);
+    mobileNav.setAttribute('aria-hidden', !open);
+  });
+  function closeMobile() {
+    mobileNav.classList.remove('open');
+    hamburger.setAttribute('aria-expanded', false);
+  }
+
+  /* ---- TYPING EFFECT ---- */
+  const TYPING_TEXT = 'Navigating the Intersection of Medicine and Data.';
+  const typingEl = document.getElementById('typingText');
+  let i = 0;
+  function type() {
+    if (i <= TYPING_TEXT.length) {
+      typingEl.textContent = TYPING_TEXT.slice(0, i);
+      i++;
+      setTimeout(type, 45);
+    }
+  }
+  setTimeout(type, 800);
+
+  /* ---- SCROLL REVEAL ---- */
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  /* ---- ANIMATED COUNTERS ---- */
+  function animateCounter(el) {
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+      else el.textContent = target + suffix;
+    }
+    requestAnimationFrame(update);
+  }
+
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        animateCounter(entry.target);
+        counterObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.stat-value[data-target]').forEach(el => counterObserver.observe(el));
+
+  /* ---- RADAR CHART ---- */
+  let radarChart = null;
+  function buildChart() {
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const gridColor = isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)';
+    const labelColor = isDark ? '#94a3b8' : '#64748b';
+    const ctx = document.getElementById('radarChart').getContext('2d');
+    if (radarChart) radarChart.destroy();
+    radarChart = new Chart(ctx, {
+      type: 'radar',
+      data: {
+        labels: ['R','SQL','Python','Power BI/Tableau','REDCap','Clinical Research','Sci. Writing','Public Health'],
+        datasets: [{
+          label: 'Proficiency',
+          data: [90, 85, 70, 85, 80, 90, 88, 82],
+          fill: true,
+          backgroundColor: 'rgba(16,185,129,0.18)',
+          borderColor: 'rgba(16,185,129,0.9)',
+          pointBackgroundColor: 'rgba(16,185,129,1)',
+          pointBorderColor: '#fff',
+          pointHoverBackgroundColor: '#fff',
+          pointHoverBorderColor: 'rgba(16,185,129,1)',
+          borderWidth: 2,
+          pointRadius: 4,
+        }]
+      },
+      options: {
+        responsive: true,
+        animation: { duration: 1200 },
+        scales: {
+          r: {
+            min: 0, max: 100,
+            ticks: { stepSize: 20, display: false },
+            grid: { color: gridColor },
+            angleLines: { color: gridColor },
+            pointLabels: {
+              font: { size: 12, family: "'Inter',sans-serif" },
+              color: labelColor
+            }
+          }
+        },
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: { label: ctx => ` ${ctx.raw}%` }
+          }
+        }
+      }
+    });
+  }
+
+  function updateChartColors() { if (radarChart) buildChart(); }
+
+  // Build chart when it scrolls into view
+  const chartObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) { buildChart(); chartObserver.unobserve(entry.target); }
+    });
+  }, { threshold: 0.2 });
+  chartObserver.observe(document.getElementById('radarChart'));
+
+  /* ---- SWIPER PROJECTS CAROUSEL ---- */
+  const swiper = new Swiper('#projectsSwiper', {
+    slidesPerView: 1.15,
+    spaceBetween: 20,
+    grabCursor: true,
+    freeMode: false,
+    breakpoints: {
+      600:  { slidesPerView: 1.8 },
+      900:  { slidesPerView: 2.5 },
+      1100: { slidesPerView: 3 }
+    }
+  });
+
+  document.getElementById('prevBtn').addEventListener('click', () => swiper.slidePrev());
+  document.getElementById('nextBtn').addEventListener('click', () => swiper.slideNext());
+
+  // Custom dots
+  const dotsContainer = document.getElementById('swiperDots');
+  function buildDots() {
+    dotsContainer.innerHTML = '';
+    for (let d = 0; d < swiper.slides.length; d++) {
+      const dot = document.createElement('button');
+      dot.className = 'swiper-dot' + (d === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', `Go to slide ${d+1}`);
+      dot.addEventListener('click', () => swiper.slideTo(d));
+      dotsContainer.appendChild(dot);
+    }
+  }
+  buildDots();
+  swiper.on('slideChange', () => {
+    document.querySelectorAll('.swiper-dot').forEach((d, idx) => {
+      d.classList.toggle('active', idx === swiper.activeIndex);
+    });
+  });
+
+  /* ---- CERTIFICATIONS FILTER ---- */
+  function filterCerts(category) {
+    document.querySelectorAll('.cert-group').forEach(g => g.classList.remove('active'));
+    document.getElementById('cert-' + category).classList.add('active');
+    document.querySelectorAll('.cert-filter-btn').forEach(btn => {
+      const isActive = btn.textContent.trim().toLowerCase().includes(category);
+      btn.classList.toggle('active', isActive);
+      btn.setAttribute('aria-pressed', isActive);
+    });
+  }
+
+  /* ---- CONTACT FORM ---- */
+  // TODO: Replace 'your-form-id' below with your actual Formspree form ID from https://formspree.io
+  const FORMSPREE_URL = 'https://formspree.io/f/your-form-id';
+
+  function validateField(id, errorId, check) {
+    const val = document.getElementById(id).value.trim();
+    const err = document.getElementById(errorId);
+    const valid = check(val);
+    err.classList.toggle('show', !valid);
+    return valid;
+  }
+
+  document.getElementById('contactForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const validName    = validateField('name',    'nameError',    v => v.length >= 2);
+    const validEmail   = validateField('email',   'emailError',   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+    const validSubject = validateField('subject', 'subjectError', v => v.length >= 3);
+    const validMsg     = validateField('message', 'messageError', v => v.length >= 10);
+    if (!validName || !validEmail || !validSubject || !validMsg) return;
+
+    const submitBtn  = document.getElementById('submitBtn');
+    const submitLbl  = document.getElementById('submitLabel');
+    const statusEl   = document.getElementById('formStatus');
+    submitBtn.disabled = true;
+    submitLbl.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i> Sending...';
+    statusEl.className = 'form-status';
+
+    const form = e.target;
+    const data = {
+      name:    form.name.value.trim(),
+      email:   form.email.value.trim(),
+      subject: form.subject.value.trim(),
+      message: form.message.value.trim(),
+    };
+
+    try {
+      const res = await fetch(FORMSPREE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(data)
+      });
+      if (res.ok) {
+        statusEl.className = 'form-status success show';
+        statusEl.innerHTML = '<i class="fa-solid fa-circle-check"></i> Message sent! I\'ll get back to you soon.';
+        form.reset();
+      } else {
+        throw new Error('Server error');
+      }
+    } catch {
+      statusEl.className = 'form-status error show';
+      statusEl.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Something went wrong. Please email me directly.';
+    } finally {
+      submitBtn.disabled = false;
+      submitLbl.textContent = 'Send Message';
+    }
+  });
+
+  // Inline validation on blur
+  ['name','email','subject','message'].forEach(id => {
+    document.getElementById(id).addEventListener('blur', () => {
+      const checks = {
+        name:    v => v.length >= 2,
+        email:   v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v),
+        subject: v => v.length >= 3,
+        message: v => v.length >= 10,
+      };
+      validateField(id, id + 'Error', checks[id]);
+    });
+  });
+</script>
+
+</body>
+</html>
